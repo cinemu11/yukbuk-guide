@@ -60,7 +60,7 @@
   a.tel { color:var(--accent); font-weight:700; text-decoration:none; }
   a.sms { display:inline-block; margin-top:6px; padding:4px 12px; border-radius:8px; background:var(--soft); color:var(--accent); font-size:14px; font-weight:600; text-decoration:none; }
   .sub { color:var(--sub); font-size:13.5px; }
-  #contacts .ct { font-size:17px; font-weight:700; color:var(--accent); }
+  #contacts .ct { display:inline-block; font-size:15px; font-weight:700; line-height:1.4; color:var(--card); background:var(--accent); border-radius:6px; padding:3px 10px; margin-bottom:4px; }
   #contacts .addr-t { display:block; font-size:15px; font-weight:700; color:var(--fg); background:var(--soft); border-radius:8px; padding:6px 10px; }
   tr.addr td { border-top:0; padding-top:0; text-align:left; white-space:normal; }
   .maps { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:8px; }
@@ -102,8 +102,8 @@
   </div>
 
   <nav class="menu" aria-label="안내 바로가기">
-    <a href="ipju/?v=1201a"><b>입주안내문</b><span>입주일정 · 입주절차 · 납부계좌 · 입주증 · 열쇠 · A/S · FAQ</span></a>
-    <a href="hwakyak/?v=1201a"><b>확약서 제출 안내</b><span>확약서 다운로드 · 인감증명서(또는 본인서명사실확인서) · 메일·방문·빠른등기 제출 · 조합사무실 위치</span><span class="must">확약서 미제출 시 키불출이 안됩니다. 입주 전에 제출해 주시기 바랍니다.</span></a>
+    <a href="ipju/?v=1201b"><b>입주안내문</b><span>입주일정 · 입주절차 · 납부계좌 · 입주증 · 열쇠 · A/S · FAQ</span></a>
+    <a href="hwakyak/?v=1201b"><b>확약서 제출 안내</b><span>확약서 다운로드 · 인감증명서(또는 본인서명사실확인서) · 메일·방문·빠른등기 제출 · 조합사무실 위치</span><span class="must">확약서 미제출 시 키불출이 안됩니다. 입주 전에 제출해 주시기 바랍니다.</span></a>
     <a href="https://m2.dtspace.co.kr/st0010"><b>입주예약 · 하자접수</b><span>로그인하면 하자접수 화면이 나오고, 입주예약은 오른쪽 위 [입주예약] 버튼 · 크롬 브라우저 권장</span></a>
     <div class="card"><b>평면도 실측사이즈</b><span>네이버 블로그(외부 글) · 가구·가전 배치 참고용</span>
       <div class="types">
@@ -173,7 +173,7 @@
 
   // 안내 내용 찾기: 각 안내 페이지의 원문 문장을 그대로 찾아 보여준다(AI 아님).
   (function () {
-    var V = '1201a';
+    var V = '1201b';
     var PAGES = [['ipju/', '입주안내문'], ['hwakyak/', '확약서 제출 안내']];
     var SYN = { '계좌': ['계좌', '농협은행', '우리은행', '국민은행'], '계좌번호': ['계좌', '농협은행', '우리은행', '국민은행'], '키': ['열쇠', '키'], '열쇠': ['열쇠', '키'], 'as': ['a/s', '하자'], 'a/s': ['a/s', '하자'], '하자': ['하자', 'a/s'],
                 '이사': ['이사', '입주'], '대리': ['대리인', '위임'], '대리인': ['대리인', '위임'], '위임': ['위임', '대리인'],
