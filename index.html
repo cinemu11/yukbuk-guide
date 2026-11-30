@@ -31,6 +31,7 @@
   .menu a span { color:var(--sub); font-size:14px; }
   .menu a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   .menu .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; }
+  .menu a .must { display:block; margin-top:6px; color:var(--warn); font-size:14.5px; font-weight:700; }
   .menu a.hot { background:var(--accent); border-color:var(--accent); color:#fff; padding:18px 16px; box-shadow:0 4px 14px rgba(63,74,158,.28); }
   @media (prefers-color-scheme: dark) { .menu a.hot { background:#3f4a9e; border-color:#9aa5f0; } }
   .menu a.hot b { color:#fff; font-size:21px; }
@@ -94,8 +95,8 @@
   </div>
 
   <nav class="menu" aria-label="안내 바로가기">
-    <a class="hot" href="hwakyak/?v=1130a"><em>제출 필요</em><b>확약서 제출 안내</b><span>확약서 다운로드 · 인감증명서(또는 본인서명사실확인서) · 메일·방문·빠른등기 제출 · 조합사무실 위치</span><i>확약서 제출하러 가기 →</i></a>
-    <a href="ipju/?v=1130a"><b>입주안내문</b><span>입주일정 · 입주절차 · 납부계좌 · 입주증 · 열쇠 · A/S · FAQ</span></a>
+    <a href="ipju/?v=1130b"><b>입주안내문</b><span>입주일정 · 입주절차 · 납부계좌 · 입주증 · 열쇠 · A/S · FAQ</span></a>
+    <a href="hwakyak/?v=1130b"><b>확약서 제출 안내</b><span>확약서 다운로드 · 인감증명서(또는 본인서명사실확인서) · 메일·방문·빠른등기 제출 · 조합사무실 위치</span><span class="must">확약서 미제출 시 키불출이 안됩니다. 입주 전에 제출해 주시기 바랍니다.</span></a>
     <a href="https://m2.dtspace.co.kr/st0010"><b>입주예약 · 하자접수</b><span>로그인하면 하자접수 화면이 나오고, 입주예약은 오른쪽 위 [입주예약] 버튼 · 크롬 브라우저 권장</span></a>
     <div class="card"><b>평면도 실측사이즈</b><span>네이버 블로그(외부 글) · 가구·가전 배치 참고용</span>
       <div class="types">
@@ -155,7 +156,7 @@
 
   // 안내 내용 찾기: 각 안내 페이지의 원문 문장을 그대로 찾아 보여준다(AI 아님).
   (function () {
-    var V = '1130a';
+    var V = '1130b';
     var PAGES = [['ipju/', '입주안내문'], ['hwakyak/', '확약서 제출 안내']];
     var SYN = { '계좌': ['계좌', '농협은행', '우리은행', '국민은행'], '계좌번호': ['계좌', '농협은행', '우리은행', '국민은행'], '키': ['열쇠', '키'], '열쇠': ['열쇠', '키'], 'as': ['a/s', '하자'], 'a/s': ['a/s', '하자'], '하자': ['하자', 'a/s'],
                 '이사': ['이사', '입주'], '대리': ['대리인', '위임'], '대리인': ['대리인', '위임'], '위임': ['위임', '대리인'],
