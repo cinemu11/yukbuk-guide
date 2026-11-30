@@ -66,6 +66,14 @@
   tr.addr td { border-top:0; padding-top:0; text-align:left; white-space:normal; }
   .maps { display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; margin-top:8px; }
   .maps a, .maps button { text-align:center; padding:8px 2px; border:0; border-radius:8px; background:var(--soft); color:var(--accent); font:600 13.5px/1.4 var(--font); text-decoration:none; cursor:pointer; }
+  .food { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:4px 16px; }
+  .food article { padding:12px 0; border-top:1px solid var(--line); }
+  .food article:first-child { border-top:0; }
+  .food .fname { font-size:17px; font-weight:700; color:var(--accent); text-decoration:none; }
+  .food .fname::after { content:" ›"; }
+  .food .fcat { display:inline-block; margin-left:6px; font-size:12px; font-weight:700; color:var(--accent); background:var(--soft); border-radius:6px; padding:1px 8px; vertical-align:2px; }
+  .food .fmeta { margin-top:2px; font-size:15px; }
+  .food .faddr { font-size:13px; color:var(--sub); }
   footer { color:var(--sub); font-size:13px; text-align:center; padding-bottom:28px; }
   .search { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
   .search label { display:block; font-weight:700; margin-bottom:6px; }
@@ -103,8 +111,8 @@
   </div>
 
   <nav class="menu" aria-label="안내 바로가기">
-    <a href="ipju/?v=1201c"><b>입주안내문</b><span>입주일정 · 입주절차 · 납부계좌 · 입주증 · 열쇠 · A/S · FAQ</span></a>
-    <a href="hwakyak/?v=1201c"><b>확약서 제출 안내</b><span>확약서 다운로드 · 인감증명서(또는 본인서명사실확인서) · 메일·방문·빠른등기 제출 · 조합사무실 위치</span><span class="must">확약서 미제출 시 키불출이 안됩니다. 입주 전에 제출해 주시기 바랍니다.</span></a>
+    <a href="ipju/?v=1201d"><b>입주안내문</b><span>입주일정 · 입주절차 · 납부계좌 · 입주증 · 열쇠 · A/S · FAQ</span></a>
+    <a href="hwakyak/?v=1201d"><b>확약서 제출 안내</b><span>확약서 다운로드 · 인감증명서(또는 본인서명사실확인서) · 메일·방문·빠른등기 제출 · 조합사무실 위치</span><span class="must">확약서 미제출 시 키불출이 안됩니다. 입주 전에 제출해 주시기 바랍니다.</span></a>
     <a href="https://m2.dtspace.co.kr/st0010"><b>입주예약 · 하자접수</b><span>로그인하면 하자접수 화면이 나오고, 입주예약은 오른쪽 위 [입주예약] 버튼 · 크롬 브라우저 권장</span></a>
     <div class="card"><b>평면도 실측사이즈</b><span>네이버 블로그(외부 글) · 가구·가전 배치 참고용</span>
       <div class="types">
@@ -159,6 +167,18 @@
     <tr><td><b class="ct">입주지원센터</b><br><span class="sub">열쇠불출</span></td><td><a class="tel" href="tel:07042766127">070-4276-6127</a></td></tr>
   </table>
 
+  <h2>주변 맛집</h2>
+  <!-- 맛집 추가: article 하나를 복사해 내용만 바꾸면 됩니다. 거리·시간은 우리 아파트(성산로 180)에서 자동차 기준 예상치 -->
+  <section class="food" id="food">
+    <article>
+      <a class="fname" href="https://naver.me/GJTiMusI" target="_blank" rel="noopener">고기구워먹는마당</a>
+      <span class="fcat">소고기구이</span>
+      <div class="fmeta"><b>약 12.4km</b> · 차로 약 15분</div>
+      <div class="faddr">경기 용인시 처인구 양지읍 용곡로75번길 5</div>
+    </article>
+  </section>
+  <p class="sub" style="margin:-6px 2px 0">거리·운전시간은 우리 아파트에서 출발하는 자동차 기준 예상치로, 교통 상황에 따라 달라집니다.</p>
+
 </main>
 
 <footer class="wrap">자세한 내용은 각 안내 페이지와 원본 입주안내문을 확인해 주세요.</footer>
@@ -174,7 +194,7 @@
 
   // 안내 내용 찾기: 각 안내 페이지의 원문 문장을 그대로 찾아 보여준다(AI 아님).
   (function () {
-    var V = '1201c';
+    var V = '1201d';
     var PAGES = [['ipju/', '입주안내문'], ['hwakyak/', '확약서 제출 안내']];
     var SYN = { '계좌': ['계좌', '농협은행', '우리은행', '국민은행'], '계좌번호': ['계좌', '농협은행', '우리은행', '국민은행'], '키': ['열쇠', '키'], '열쇠': ['열쇠', '키'], 'as': ['a/s', '하자'], 'a/s': ['a/s', '하자'], '하자': ['하자', 'a/s'],
                 '이사': ['이사', '입주'], '대리': ['대리인', '위임'], '대리인': ['대리인', '위임'], '위임': ['위임', '대리인'],
