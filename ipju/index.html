@@ -9,7 +9,7 @@
 <meta property="og:description" content="입주일정 · 입주관련 전화번호 · 입주절차 · 각종 대금 납부안내 · FAQ">
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
   :root { --bg:#f4f5fa; --card:#ffffff; --fg:#1b1e2b; --sub:#5b6070; --line:#dde0ea; --accent:#3f4a9e; --soft:#e9ebf7; --warn:#b4372f;
           --font:"Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color-scheme:light; }
@@ -64,6 +64,19 @@
   .faq dd { margin:4px 0 0; }
   footer { color:var(--sub); font-size:13.5px; text-align:center; padding-bottom:32px; }
   a:focus-visible, button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  /* ==== diagram block (site에 그대로 옮김) ==== */
+  .dd-wrap { width: 100%; overflow-x: auto; margin: 12px 0; }
+  .dd { display: block; width: 100%; min-width: 320px; max-width: 440px; margin: 0 auto;
+        --p:#f5f5f5; --i:#2d3142; --m:#4f5d75; --rs:#bfc0c0; --a:#bf4520; --at:rgba(191,69,32,0.08); --t1:rgba(45,49,66,0.05); --t2:rgba(45,49,66,0.09); }
+  @media (prefers-color-scheme: dark) {
+    .dd { --p:#2d3142; --i:#f5f5f5; --m:#bfc0c0; --rs:rgba(191,192,192,0.25); --a:#f08a59; --at:rgba(240,138,89,0.10); --t1:rgba(245,245,245,0.06); --t2:rgba(245,245,245,0.11); }
+  }
+  .dd text { font-family: 'Geist','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; font-size: 12px; }
+  .dd .fp { fill: var(--p); } .dd .fi { fill: var(--i); } .dd .fm { fill: var(--m); } .dd .fa { fill: var(--a); }
+  .dd .fat { fill: var(--at); } .dd .ft1 { fill: var(--t1); } .dd .ft2 { fill: var(--t2); } .dd .fn { fill: none; }
+  .dd .si { stroke: var(--i); } .dd .sm { stroke: var(--m); } .dd .sa { stroke: var(--a); } .dd .srs { stroke: var(--rs); }
+  .dd .b { font-weight: 600; } .dd .r { font-weight: 500; }
+  @media print { .dd-wrap { overflow-x: visible; } .dd { min-width: 0; } }
 </style>
 </head>
 <body>
@@ -111,6 +124,41 @@
   <!-- p4 -->
   <section id="schedule">
     <h2>① 입주일정</h2>
+<div class="dd-wrap">
+<svg class="dd" viewBox="0 0 320 536" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ipju-timeline-title ipju-timeline-desc">
+  <title id="ipju-timeline-title">입주 일정 타임라인</title>
+  <desc id="ipju-timeline-desc">2026년 11월 9일 입주예약 시작, 11월 28일 입주 시작, 2027년 1월 26일 조합원 입주지정기간 종료와 다음 날부터 연체료 부과, 일반분양 2차는 3월 2일부터 4월 30일까지입니다.</desc>
+  <rect class="fp" width="100%" height="100%" rx="8"/>
+  <!-- axis: 2.4px per day from 11/1 (y=60) -->
+  <line class="si" x1="80" y1="60" x2="80" y2="494" stroke-width="1"/>
+  <g class="srs" stroke-width="1">
+    <line x1="74" y1="60" x2="80" y2="60"/><line x1="74" y1="132" x2="80" y2="132"/><line x1="74" y1="206.4" x2="80" y2="206.4"/>
+    <line x1="74" y1="280.8" x2="80" y2="280.8"/><line x1="74" y1="348" x2="80" y2="348"/><line x1="74" y1="422.4" x2="80" y2="422.4"/><line x1="74" y1="494.4" x2="80" y2="494.4"/>
+  </g>
+  <g class="fm r" text-anchor="end">
+    <text x="68" y="64">11월</text><text x="68" y="136">12월</text><text x="68" y="210">1월</text>
+    <text x="68" y="285">2월</text><text x="68" y="352">3월</text><text x="68" y="426">4월</text><text x="68" y="498">5월</text>
+  </g>
+  <!-- periods -->
+  <rect class="fat sa" x="76" y="124.8" width="8" height="141.6" stroke-width="1"/>
+  <rect class="ft2" x="76" y="350.4" width="8" height="141.6"/>
+  <!-- events -->
+  <circle class="fi" cx="80" cy="79.2" r="4"/>
+  <circle class="fa" cx="80" cy="124.8" r="6"/>
+  <circle class="fi" cx="80" cy="266.4" r="4"/>
+  <g>
+    <text class="fi b" x="100" y="78">11/9(월)</text>
+    <text class="fm r" x="100" y="96">입주예약 시작</text>
+    <text class="fa b" x="100" y="124">11/28(토) 입주 시작</text>
+    <text class="fm r" x="100" y="142">조합원 입주지정기간 60일</text>
+    <text class="fi b" x="100" y="266">1/26(화) 입주지정기간 끝</text>
+    <text class="fm r" x="100" y="284">1/27부터 미납 연체료 부과</text>
+    <text class="fm r" x="100" y="302">입주 여부 무관 관리비 부담</text>
+    <text class="fm b" x="100" y="372">일반분양 2차</text>
+    <text class="fm r" x="100" y="390">3/2(화) ~ 4/30(금)</text>
+  </g>
+</svg>
+</div>
     <h3>조합원 입주일정 안내</h3>
     <div class="tbl"><table>
       <tr><th>구분</th><th>일정</th><th>비 고</th></tr>
@@ -168,6 +216,65 @@
       <p>☞ 대출세대(중도금대출→상환 또는 잔금대출전환) : ①→②→③→④→⑤→⑥→⑦</p>
       <p>☞ 비대출세대 : ①→②→④→⑤→⑥→⑦</p>
     </div>
+<div class="dd-wrap">
+<svg class="dd" viewBox="0 0 320 712" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ipju-flow-title ipju-flow-desc">
+  <title id="ipju-flow-title">입주절차 흐름도</title>
+  <desc id="ipju-flow-desc">입주예정일 신청과 대금 완납 후 중도금대출이 있는 세대만 대출 상환·전환을 거치고, 모든 세대가 입주증 발급, 관리비예치금 납부, 열쇠 수령을 거쳐 입주합니다.</desc>
+  <defs>
+    <marker id="fl-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="fm" points="0 0, 8 3, 0 6"/></marker>
+  </defs>
+  <rect class="fp" width="100%" height="100%" rx="8"/>
+
+  <!-- connectors first -->
+  <g class="sm fn" stroke-width="1.2">
+    <line x1="140" y1="96" x2="140" y2="119" marker-end="url(#fl-arrow)"/>
+    <line x1="140" y1="176" x2="140" y2="199" marker-end="url(#fl-arrow)"/>
+    <line x1="140" y1="264" x2="140" y2="287" marker-end="url(#fl-arrow)"/>
+    <line x1="140" y1="344" x2="140" y2="360"/>
+    <path d="M232 232 H272 Q280 232 280 240 V356 Q280 364 272 364 H144"/>
+    <line x1="140" y1="368" x2="140" y2="383" marker-end="url(#fl-arrow)"/>
+    <line x1="140" y1="440" x2="140" y2="463" marker-end="url(#fl-arrow)"/>
+    <line x1="140" y1="520" x2="140" y2="543" marker-end="url(#fl-arrow)"/>
+    <line x1="140" y1="600" x2="140" y2="623" marker-end="url(#fl-arrow)"/>
+  </g>
+  <circle class="fi" cx="140" cy="364" r="4"/>
+
+  <!-- arrow labels (opaque masks) -->
+  <rect class="fp" x="152" y="268" width="32" height="16"/>
+  <text class="fm r" x="168" y="280" text-anchor="middle">있음</text>
+  <rect class="fp" x="236" y="208" width="32" height="16"/>
+  <text class="fm r" x="252" y="220" text-anchor="middle">없음</text>
+
+  <!-- nodes -->
+  <g stroke-width="1">
+    <rect class="fp si" x="40" y="40" width="200" height="56" rx="6"/>
+    <rect class="fp si" x="40" y="120" width="200" height="56" rx="6"/>
+    <polygon class="fp" points="140,200 232,232 140,264 48,232"/>
+    <polygon class="fat sa" points="140,200 232,232 140,264 48,232" stroke-width="1.4"/>
+    <rect class="fp si" x="40" y="288" width="200" height="56" rx="6"/>
+    <rect class="fp si" x="40" y="384" width="200" height="56" rx="6"/>
+    <rect class="fp si" x="40" y="464" width="200" height="56" rx="6"/>
+    <rect class="fp si" x="40" y="544" width="200" height="56" rx="6"/>
+    <rect class="fp si" x="40" y="624" width="200" height="48" rx="20"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="fi b" x="140" y="64">① 입주예정일 신청</text>
+    <text class="fm r" x="140" y="84">모바일 예약</text>
+    <text class="fi b" x="140" y="144">② 분양대금 등 완납</text>
+    <text class="fm r" x="140" y="164">잔금·이자후불금·옵션</text>
+    <text class="fa b" x="140" y="236">중도금대출 있음?</text>
+    <text class="fi b" x="140" y="312">③ 대출 상환·전환</text>
+    <text class="fm r" x="140" y="332">은행에 직접 (해당 세대)</text>
+    <text class="fi b" x="140" y="408">④ 입주증 발급</text>
+    <text class="fm r" x="140" y="428">입주지원센터</text>
+    <text class="fi b" x="140" y="488">⑤ 관리비예치금 납부</text>
+    <text class="fm r" x="140" y="508">관리사무소 계좌로</text>
+    <text class="fi b" x="140" y="568">⑥ 열쇠 수령</text>
+    <text class="fm r" x="140" y="588">시설물 인수인계</text>
+    <text class="fi b" x="140" y="652">⑦ 입주</text>
+  </g>
+</svg>
+</div>
     <div class="steps">
       <div class="step"><h4>① 입주예정일 신청</h4>
         <div class="k">구 분</div><ul class="m"><li>▷ 이사 일자 예약<br>→ 모바일예약</li></ul>

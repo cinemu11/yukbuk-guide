@@ -9,7 +9,7 @@
 <meta property="og:description" content="확약서 다운로드 · 인감증명서 발급 · 메일·방문·빠른등기 제출 · 조합사무실 위치">
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap">
 <style>
   :root { --bg:#f3f5f8; --card:#ffffff; --fg:#1b1f26; --sub:#5d6573; --line:#dfe3ea; --accent:#1f5bc6; --btn:#e8eefa; --font:"Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color-scheme:light; }
   @media (prefers-color-scheme: dark) {
@@ -50,6 +50,19 @@
   .warn-fax b { color:#c0392b; }
   @media (prefers-color-scheme: dark) { .warn-fax { border-color:#ff8a80; } .warn-fax b { color:#ff8a80; } }
   .note { border:1px dashed var(--accent); border-radius:14px; padding:14px 16px; font-size:15px; }
+  /* ==== diagram block (site에 그대로 옮김) ==== */
+  .dd-wrap { width: 100%; overflow-x: auto; margin: 12px 0; }
+  .dd { display: block; width: 100%; min-width: 320px; max-width: 440px; margin: 0 auto;
+        --p:#f5f5f5; --i:#2d3142; --m:#4f5d75; --rs:#bfc0c0; --a:#bf4520; --at:rgba(191,69,32,0.08); --t1:rgba(45,49,66,0.05); --t2:rgba(45,49,66,0.09); }
+  @media (prefers-color-scheme: dark) {
+    .dd { --p:#2d3142; --i:#f5f5f5; --m:#bfc0c0; --rs:rgba(191,192,192,0.25); --a:#f08a59; --at:rgba(240,138,89,0.10); --t1:rgba(245,245,245,0.06); --t2:rgba(245,245,245,0.11); }
+  }
+  .dd text { font-family: 'Geist','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif; font-size: 12px; }
+  .dd .fp { fill: var(--p); } .dd .fi { fill: var(--i); } .dd .fm { fill: var(--m); } .dd .fa { fill: var(--a); }
+  .dd .fat { fill: var(--at); } .dd .ft1 { fill: var(--t1); } .dd .ft2 { fill: var(--t2); } .dd .fn { fill: none; }
+  .dd .si { stroke: var(--i); } .dd .sm { stroke: var(--m); } .dd .sa { stroke: var(--a); } .dd .srs { stroke: var(--rs); }
+  .dd .b { font-weight: 600; } .dd .r { font-weight: 500; }
+  @media print { .dd-wrap { overflow-x: visible; } .dd { min-width: 0; } }
 </style>
 </head>
 <body>
@@ -77,12 +90,44 @@
       </div>
       <details class="howto" id="fincert">
         <summary>금융인증서가 없나요? 발급 방법 보기</summary>
-        <ol class="flow">
-          <li><b>은행 앱 로그인</b><span>평소 쓰는 은행 앱(인터넷뱅킹)</span></li>
-          <li><b>인증센터 → 금융인증서 발급</b><span>메뉴 이름은 은행마다 조금 다름 (예: 인증/보안)</span></li>
-          <li><b>본인 확인</b><span>이름·휴대폰 인증 등</span></li>
-          <li><b>비밀번호 6자리 설정</b><span>두 번 입력하면 발급 완료</span></li>
-        </ol>
+<div class="dd-wrap">
+<svg class="dd" viewBox="0 0 320 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fincert-steps-title fincert-steps-desc">
+  <title id="fincert-steps-title">금융인증서 발급 4단계</title>
+  <desc id="fincert-steps-desc">은행 앱에 로그인해 인증센터에서 금융인증서 발급을 고르고, 본인 확인 후 6자리 비밀번호를 설정하면 발급이 끝납니다.</desc>
+  <rect class="fp" width="100%" height="100%" rx="8"/>
+  <g aria-hidden="true">
+    <rect class="ft1" x="40" y="40" width="48" height="80" data-role="rail" data-step="login" data-index="1"/>
+    <rect class="ft2" x="40" y="120" width="48" height="80" data-role="rail" data-step="menu" data-index="2"/>
+    <rect class="ft1" x="40" y="200" width="48" height="80" data-role="rail" data-step="verify" data-index="3"/>
+    <rect class="fat" x="40" y="280" width="48" height="80" data-role="rail" data-step="password" data-index="4" data-focal="true"/>
+    <line class="sa" x1="40" y1="280" x2="40" y2="360" stroke-width="1"/>
+    <line class="sa" x1="88" y1="280" x2="88" y2="360" stroke-width="1"/>
+  </g>
+  <g aria-hidden="true" stroke-width="1">
+    <circle class="fp si" cx="64" cy="80" r="20" data-role="medallion" data-step="login"/>
+    <circle class="fp si" cx="64" cy="160" r="20" data-role="medallion" data-step="menu"/>
+    <circle class="fp si" cx="64" cy="240" r="20" data-role="medallion" data-step="verify"/>
+    <circle class="fp" cx="64" cy="320" r="20"/>
+    <circle class="fat sa" cx="64" cy="320" r="20" data-role="medallion" data-step="password" data-focal="true"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="fm b" x="64" y="84" data-role="number" data-step="login">01</text>
+    <text class="fm b" x="64" y="164" data-role="number" data-step="menu">02</text>
+    <text class="fm b" x="64" y="244" data-role="number" data-step="verify">03</text>
+    <text class="fa b" x="64" y="324" data-role="number" data-step="password">04</text>
+  </g>
+  <g>
+    <text class="fi b" x="104" y="76">은행 앱 로그인</text>
+    <text class="fm r" x="104" y="94">평소 쓰는 은행 앱</text>
+    <text class="fi b" x="104" y="156">인증센터 → 금융인증서 발급</text>
+    <text class="fm r" x="104" y="174">메뉴 이름은 은행마다 다름</text>
+    <text class="fi b" x="104" y="236">본인 확인</text>
+    <text class="fm r" x="104" y="254">이름·휴대폰 인증 등</text>
+    <text class="fa b" x="104" y="316">비밀번호 6자리 설정</text>
+    <text class="fm r" x="104" y="334">두 번 입력하면 발급 완료</text>
+  </g>
+</svg>
+</div>
         <p class="sub">무료 · 유효기간 3년 · 정부24 로그인할 때 '금융인증서'를 고르고 6자리 비밀번호를 입력하면 됩니다.</p>
       </details>
     </div>
