@@ -48,6 +48,7 @@
   .notice .tag { display:inline-block; font-size:12px; font-weight:700; border-radius:6px; padding:1px 8px; margin-right:6px; background:var(--soft); color:var(--accent); }
   .notice .tag.warn { color:var(--warn); }
   .notice p { margin:4px 0 0; }
+  a.cafe { display:inline-block; margin-top:4px; padding:7px 14px; border-radius:8px; background:#03c75a; color:#fff; font-weight:700; text-decoration:none; }
   a.kakao { display:inline-block; margin-top:4px; padding:7px 14px; border-radius:8px; background:#fee500; color:#191919; font-weight:700; text-decoration:none; }
   table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; font-size:15px; }
   td { padding:10px 12px; border-top:1px solid var(--line); vertical-align:top; }
@@ -96,8 +97,8 @@
   </div>
 
   <nav class="menu" aria-label="안내 바로가기">
-    <a href="ipju/?v=1130b"><b>입주안내문</b><span>입주일정 · 입주절차 · 납부계좌 · 입주증 · 열쇠 · A/S · FAQ</span></a>
-    <a href="hwakyak/?v=1130b"><b>확약서 제출 안내</b><span>확약서 다운로드 · 인감증명서(또는 본인서명사실확인서) · 메일·방문·빠른등기 제출 · 조합사무실 위치</span><span class="must">확약서 미제출 시 키불출이 안됩니다. 입주 전에 제출해 주시기 바랍니다.</span></a>
+    <a href="ipju/?v=1130c"><b>입주안내문</b><span>입주일정 · 입주절차 · 납부계좌 · 입주증 · 열쇠 · A/S · FAQ</span></a>
+    <a href="hwakyak/?v=1130c"><b>확약서 제출 안내</b><span>확약서 다운로드 · 인감증명서(또는 본인서명사실확인서) · 메일·방문·빠른등기 제출 · 조합사무실 위치</span><span class="must">확약서 미제출 시 키불출이 안됩니다. 입주 전에 제출해 주시기 바랍니다.</span></a>
     <a href="https://m2.dtspace.co.kr/st0010"><b>입주예약 · 하자접수</b><span>로그인하면 하자접수 화면이 나오고, 입주예약은 오른쪽 위 [입주예약] 버튼 · 크롬 브라우저 권장</span></a>
     <div class="card"><b>평면도 실측사이즈</b><span>네이버 블로그(외부 글) · 가구·가전 배치 참고용</span>
       <div class="types">
@@ -116,8 +117,8 @@
       <p><a class="kakao" href="https://open.kakao.com/o/pjtg8UWi" target="_blank" rel="noopener">단톡방 들어가기</a></p>
     </article>
     <article>
-      <span class="tag warn">중요</span><b>11. 28.(토)·11. 29.(일) 입주 세대</b>
-      <p>은행이 영업을 하지 않으므로 잔금완납영수증을 <b>11. 27.(금)</b>에 발급받으시기 바랍니다.</p>
+      <span class="tag">카페</span><b>조합원 공식 네이버 카페</b>
+      <p><a class="cafe" href="https://cafe.naver.com/yukbuk2" target="_blank" rel="noopener">네이버 카페 들어가기</a></p>
     </article>
     <article>
       <span class="tag">안내</span><b>유상옵션 잔금 결제·영수증</b>
@@ -161,7 +162,7 @@
 
   // 안내 내용 찾기: 각 안내 페이지의 원문 문장을 그대로 찾아 보여준다(AI 아님).
   (function () {
-    var V = '1130b';
+    var V = '1130c';
     var PAGES = [['ipju/', '입주안내문'], ['hwakyak/', '확약서 제출 안내']];
     var SYN = { '계좌': ['계좌', '농협은행', '우리은행', '국민은행'], '계좌번호': ['계좌', '농협은행', '우리은행', '국민은행'], '키': ['열쇠', '키'], '열쇠': ['열쇠', '키'], 'as': ['a/s', '하자'], 'a/s': ['a/s', '하자'], '하자': ['하자', 'a/s'],
                 '이사': ['이사', '입주'], '대리': ['대리인', '위임'], '대리인': ['대리인', '위임'], '위임': ['위임', '대리인'],
