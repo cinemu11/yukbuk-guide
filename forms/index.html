@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>임시키 위임장 작성 · 역북 조합원 안내</title>
+<meta name="description" content="휴대폰으로 임시키 위임장을 작성·서명하고 이미지로 저장">
+<meta property="og:title" content="임시키 위임장 작성 · 역북 조합원 안내">
+<meta property="og:description" content="휴대폰으로 임시키 위임장을 작성·서명하고 이미지로 저장">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap">
+<style>
+  :root { --bg:#f4f5fa; --card:#ffffff; --fg:#1b1e2b; --sub:#5b6070; --line:#dde0ea; --accent:#3f4a9e; --soft:#e9ebf7; --warn:#b4372f;
+          --font:"Noto Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color-scheme:light; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12131a; --card:#1c1e28; --fg:#eceef5; --sub:#a2a7b6; --line:#2f3240; --accent:#9aa5f0; --soft:#262a40; --warn:#ff8a80; color-scheme:dark; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--font); word-break:keep-all; }
+  .wrap { max-width:640px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); }
+  header { background:var(--accent); color:#fff; padding-block:24px 20px; }
+  @media (prefers-color-scheme: dark) { header { background:#2c3470; } }
+  header h1 { font-size:23px; line-height:1.35; margin:0; }
+  header p { margin:6px 0 0; opacity:.85; font-size:15px; }
+  main { padding-block:16px 40px; display:grid; gap:14px; }
+  .back { color:var(--accent); font-size:14px; text-decoration:none; }
+  .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .box h2 { font-size:17px; margin:0 0 8px; color:var(--accent); }
+  .box h2 small { font-size:13px; color:var(--sub); font-weight:400; margin-left:4px; }
+  label { display:block; font-size:14px; font-weight:700; margin:10px 0 4px; }
+  label:first-of-type { margin-top:0; }
+  input[type=text], input[type=tel], input[type=date] { width:100%; font:16px/1.4 var(--font); padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--fg); }
+  input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .two label { margin-top:0; }
+  .hint { font-size:13px; color:var(--sub); margin:4px 0 0; }
+  .chk { display:flex; align-items:center; gap:10px; font-weight:400; font-size:16px; margin:8px 0; }
+  .chk input { width:22px; height:22px; accent-color:var(--accent); }
+  #pad { display:block; width:100%; height:170px; background:#fff; border:2px dashed #9aa0b4; border-radius:10px; touch-action:none; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  button, a.btn { font:700 16px/1.3 var(--font); border:0; border-radius:10px; padding:12px 16px; cursor:pointer; text-decoration:none; text-align:center; }
+  .soft { background:var(--soft); color:var(--accent); }
+  .main { background:var(--accent); color:#fff; width:100%; font-size:18px; padding:15px; }
+  @media (prefers-color-scheme: dark) { .main { background:#3f4a9e; } }
+  #err { color:var(--warn); font-weight:700; margin:0; }
+  #err:empty { display:none; }
+  #out[hidden] { display:none; }
+  #out img { width:100%; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  #out .row > * { flex:1 1 140px; }
+  .safe { font-size:13.5px; color:var(--sub); margin:0 2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>임시키 위임장 작성</h1>
+    <p>입력하고 서명하면 위임장 이미지가 만들어집니다</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <a class="back" href="../">← 조합원 안내 처음으로</a>
+
+  <p class="safe">입력하신 내용은 이 휴대폰 안에서만 위임장 그림으로 만들어지며, 어디에도 저장되거나 전송되지 않습니다.</p>
+
+  <section class="box">
+    <h2>세대</h2>
+    <div class="two">
+      <div><label for="dong">동</label><input id="dong" type="text" inputmode="numeric" maxlength="4" placeholder="예: 101"></div>
+      <div><label for="ho">호</label><input id="ho" type="text" inputmode="numeric" maxlength="5" placeholder="예: 1203"></div>
+    </div>
+  </section>
+
+  <section class="box">
+    <h2>위임인 <small>(분양계약자 · 집주인)</small></h2>
+    <label for="aName">성명</label><input id="aName" type="text" maxlength="20" autocomplete="name">
+    <label for="aRrn">주민등록번호 앞 6자리</label><input id="aRrn" type="text" inputmode="numeric" maxlength="6" placeholder="예: 650101">
+    <p class="hint">뒷자리는 위임장에 XXXXXXX로 가려져 나옵니다.</p>
+    <label for="aTel">전화</label><input id="aTel" type="tel" maxlength="13" placeholder="010-0000-0000" autocomplete="tel">
+  </section>
+
+  <section class="box">
+    <h2>수임인 <small>(청소업체 · 작업자 등)</small></h2>
+    <label for="bName">성명(업체명)</label><input id="bName" type="text" maxlength="24">
+    <label for="bRrn">주민등록번호 앞 6자리</label><input id="bRrn" type="text" inputmode="numeric" maxlength="6">
+    <p class="hint">모르시면 비워 두셔도 됩니다.</p>
+    <label for="bTel">전화</label><input id="bTel" type="tel" maxlength="13">
+  </section>
+
+  <section class="box">
+    <h2>위임사항 <small>(맡기실 일에 체크)</small></h2>
+    <label class="chk"><input type="checkbox" id="i1" checked> 1. 임시키대여</label>
+    <label class="chk"><input type="checkbox" id="i2"> 2. 시설물확인 및 검침</label>
+    <label class="chk"><input type="checkbox" id="i3" checked> 3. 입주청소</label>
+    <label class="chk"><input type="checkbox" id="i4"> 4. 기타</label>
+    <input id="etc" type="text" maxlength="12" placeholder="기타 내용 (짧게)" hidden>
+    <p class="hint">체크한 항목의 ( 인) 칸에 아래 서명이 들어갑니다.</p>
+  </section>
+
+  <section class="box">
+    <h2>서명 <small>(위임인 본인)</small></h2>
+    <canvas id="pad" aria-label="서명 칸: 손가락으로 서명하세요"></canvas>
+    <div class="row"><button type="button" class="soft" id="clear">서명 지우기</button></div>
+    <label for="date" style="margin-top:14px">작성일</label><input id="date" type="date">
+  </section>
+
+  <p id="err" role="alert"></p>
+  <button type="button" class="main" id="make">위임장 만들기</button>
+
+  <section class="box" id="out" hidden>
+    <h2>완성된 위임장</h2>
+    <img id="img" alt="작성된 임시키 위임장">
+    <div class="row">
+      <button type="button" class="main" id="share" hidden>카톡 등으로 보내기</button>
+      <a class="btn soft" id="save" download="임시키_위임장.png">이미지 저장</a>
+    </div>
+    <p class="hint">이 위임장과 함께 <b>계약자 신분증 사본</b>(주민등록번호 뒷자리를 가린 사진)도 작업자에게 보내 주세요. 작업자가 입주지원센터에 제출하고 임시키를 받을 수 있습니다.</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  // 작성일 기본값: 오늘
+  var t = new Date();
+  $('date').value = t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
+  $('i4').addEventListener('change', function () { $('etc').hidden = !this.checked; });
+
+  // ---- 서명 칸 ----
+  var pad = $('pad'), pc = pad.getContext('2d'), drawing = false, inked = false, box = null;
+  function sizePad() {
+    var r = pad.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    var keep = inked ? pc.getImageData(0, 0, pad.width, pad.height) : null;
+    pad.width = Math.round(r.width * d); pad.height = Math.round(r.height * d);
+    pc.lineCap = pc.lineJoin = 'round'; pc.strokeStyle = '#111'; pc.lineWidth = 3.2 * d;
+    if (keep) pc.putImageData(keep, 0, 0);
+  }
+  sizePad();
+  window.addEventListener('resize', sizePad);
+  function pt(e) { var r = pad.getBoundingClientRect(), d = pad.width / r.width; return [(e.clientX - r.left) * d, (e.clientY - r.top) * d]; }
+  function grow(p) {
+    var m = pc.lineWidth;
+    if (!box) box = [p[0], p[1], p[0], p[1]];
+    box = [Math.min(box[0], p[0] - m), Math.min(box[1], p[1] - m), Math.max(box[2], p[0] + m), Math.max(box[3], p[1] + m)];
+  }
+  pad.addEventListener('pointerdown', function (e) {
+    drawing = true; pad.setPointerCapture(e.pointerId);
+    var p = pt(e); pc.beginPath(); pc.moveTo(p[0], p[1]); pc.lineTo(p[0] + .1, p[1] + .1); pc.stroke(); grow(p); inked = true;
+  });
+  pad.addEventListener('pointermove', function (e) {
+    if (!drawing) return;
+    var p = pt(e); pc.lineTo(p[0], p[1]); pc.stroke(); grow(p);
+  });
+  ['pointerup', 'pointercancel'].forEach(function (n) { pad.addEventListener(n, function () { drawing = false; }); });
+  $('clear').addEventListener('click', function () { pc.clearRect(0, 0, pad.width, pad.height); inked = false; box = null; });
+
+  // ---- 위임장 그리기 (A4, 150dpi) ----
+  var W = 1240, H = 1754, S = W / 210, F = '"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+  function txt(c, s, x, y, size, align, weight) {
+    c.font = (weight || 400) + ' ' + (size * S) + 'px ' + F;
+    c.textAlign = align || 'left'; c.textBaseline = 'alphabetic';
+    c.fillText(s, x * S, y * S);
+  }
+  function fit(c, s, x, y, size, maxW, align) { // 칸보다 길면 글자 크기를 줄임
+    c.font = '400 ' + (size * S) + 'px ' + F;
+    var w = c.measureText(s).width / S;
+    txt(c, s, x, y, w > maxW ? size * maxW / w : size, align);
+  }
+  function uline(c, x1, x2, y) { c.fillRect(x1 * S, (y + 1.2) * S, (x2 - x1) * S, .25 * S); }
+
+  function render(v) {
+    var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    var c = cv.getContext('2d');
+    c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = '#111';
+
+    c.fillStyle = '#555'; c.fillRect(24 * S, 22 * S, 162 * S, 1.1 * S); c.fillStyle = '#111';
+    txt(c, '위', 85, 45, 9, 'center'); txt(c, '임', 105, 45, 9, 'center'); txt(c, '장', 125, 45, 9, 'center');
+
+    txt(c, '역북서희스타힐스 프라임시티', 30, 64, 4.5);
+    uline(c, 112, 140, 64); fit(c, v.dong, 126, 64, 4.5, 26, 'center'); txt(c, '동', 142, 64, 4.5);
+    uline(c, 150, 176, 64); fit(c, v.ho, 163, 64, 4.5, 24, 'center'); txt(c, '호', 178, 64, 4.5);
+
+    function person(y0, label, sub, nameKey, p) {
+      txt(c, label, 30, y0, 4); txt(c, sub, 30, y0 + 6, 3.6);
+      var ys = [y0, y0 + 13, y0 + 26];
+      if (nameKey === '성명') { txt(c, '성', 64, ys[0], 4); txt(c, '명 :', 94, ys[0], 4, 'right'); }
+      else txt(c, nameKey + ' :', 64, ys[0], 4);
+      txt(c, '주민등록번호 :', 64, ys[1], 4);
+      txt(c, '전', 64, ys[2], 4); txt(c, '화 :', 94, ys[2], 4, 'right');
+      ys.forEach(function (y) { uline(c, 98, 182, y); });
+      fit(c, p.name, 101, ys[0], 4.3, 78);
+      txt(c, p.rrn, 112, ys[1], 4.3, 'center'); txt(c, '-  XXXXXXX', 142, ys[1], 4);
+      fit(c, p.tel, 101, ys[2], 4.3, 78);
+    }
+    person(86, '◈위임인', '(분양계약자)', '성명', v.a);
+    person(132, '◈수임인', '(업체 外)', '성 명(업체명)', v.b);
+
+    txt(c, '본인(위임인)은 위상기인에게 위 사항에 관한 일체의 행위를 위임하며', 105, 178, 4, 'center');
+    txt(c, '후일 이로인한 문제 발생시 모든 책임은 본인이 지겠습니다.', 105, 186, 4, 'center');
+
+    txt(c, '◈위임사항', 30, 206, 4);
+    var names = ['1.임시키대여', '2.시설물확인 및 검침', '3.입주청소', '4.기타'];
+    names.forEach(function (n, i) {
+      var y = 206 + i * 13;
+      txt(c, n, 64, y, 4);
+      if (i === 3 && v.etc) fit(c, v.etc, 79, y, 3.4, 30);
+      txt(c, '(', 112, y, 4); txt(c, '인)', 182, y, 4, 'right');
+      if (v.items[i]) { // 서명 넣기: ( 와 인) 사이, 높이 12mm 안에 맞춤
+        var sw = v.sig.width, sh = v.sig.height, bw = 56, bh = 12;
+        var k = Math.min(bw / sw, bh / sh), dw = sw * k, dh = sh * k;
+        c.drawImage(v.sig, (116 + (bw - dw) / 2) * S, (y - 4 - dh / 2) * S, dw * S, dh * S);
+      }
+    });
+
+    txt(c, '◈첨부 : 계약자 신분증 사본', 30, 265, 4);
+    var d = v.date.split('-');
+    txt(c, d[0] + ' 년', 83, 284, 4.3, 'right');
+    txt(c, String(+d[1]) + ' 월', 112, 284, 4.3, 'right');
+    txt(c, String(+d[2]) + ' 일', 140, 284, 4.3, 'right');
+    return cv;
+  }
+
+  function sigImage() { // 그린 부분만 잘라내기
+    var x = Math.max(0, box[0]), y = Math.max(0, box[1]);
+    var w = Math.min(pad.width, box[2]) - x, h = Math.min(pad.height, box[3]) - y;
+    var s = document.createElement('canvas'); s.width = Math.max(1, w); s.height = Math.max(1, h);
+    s.getContext('2d').drawImage(pad, x, y, w, h, 0, 0, w, h);
+    return s;
+  }
+
+  var blob = null;
+  $('make').addEventListener('click', function () {
+    var g = function (id) { return $(id).value.trim(); };
+    var v = {
+      dong: g('dong'), ho: g('ho'), date: $('date').value,
+      a: { name: g('aName'), rrn: g('aRrn'), tel: g('aTel') },
+      b: { name: g('bName'), rrn: g('bRrn'), tel: g('bTel') },
+      items: [1, 2, 3, 4].map(function (i) { return $('i' + i).checked; }),
+      etc: $('i4').checked ? g('etc') : ''
+    };
+    var miss = [];
+    if (!v.dong || !v.ho) miss.push('동·호');
+    if (!v.a.name) miss.push('위임인 성명');
+    if (!/^\d{6}$/.test(v.a.rrn)) miss.push('위임인 주민등록번호 앞 6자리');
+    if (!v.a.tel) miss.push('위임인 전화');
+    if (!v.b.name) miss.push('수임인 성명(업체명)');
+    if (v.b.rrn && !/^\d{6}$/.test(v.b.rrn)) miss.push('수임인 주민등록번호 앞 6자리(숫자 6개)');
+    if (!v.b.tel) miss.push('수임인 전화');
+    if (v.items.indexOf(true) < 0) miss.push('위임사항 체크');
+    if (!inked) miss.push('서명');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v.date)) miss.push('작성일');
+    $('err').textContent = miss.length ? '확인해 주세요: ' + miss.join(', ') : '';
+    if (miss.length) return;
+    v.sig = sigImage();
+
+    var all = '위임장역북서희스타힐스프라임시티동호성명주민등록번호전화업체外분양계약자본인은상기에게사항관한일체의행위를하며후일이로인한문제발생시모든책임이지겠습니다임시키대여설물확인및검침입주청소기타첨부약자신분증사본년월일인XXXXXXX-:().0123456789'
+      + JSON.stringify(v.a) + JSON.stringify(v.b) + v.dong + v.ho + v.etc;
+    var fonts = document.fonts ? Promise.all([document.fonts.load('400 20px "Noto Sans KR"', all)]).catch(function () {}) : Promise.resolve();
+    fonts.then(function () {
+      var cv = render(v);
+      cv.toBlob(function (b) {
+        blob = b;
+        var url = URL.createObjectURL(b);
+        $('img').src = url; $('save').href = url;
+        var f = new File([b], '임시키_위임장.png', { type: 'image/png' });
+        $('share').hidden = !(navigator.canShare && navigator.canShare({ files: [f] }));
+        $('out').hidden = false;
+        $('out').scrollIntoView({ behavior: 'smooth' });
+      }, 'image/png');
+    });
+  });
+
+  $('share').addEventListener('click', function () {
+    if (!blob) return;
+    var f = new File([blob], '임시키_위임장.png', { type: 'image/png' });
+    navigator.share({ files: [f], title: '임시키 위임장' }).catch(function () {});
+  });
+})();
+</script>
+</body>
+</html>

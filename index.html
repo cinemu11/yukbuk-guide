@@ -52,6 +52,8 @@
   .duo a { margin-top:0 !important; text-align:center; padding:10px 6px !important; line-height:1.35; }
   .duo small { display:block; font-size:12px; font-weight:600; opacity:.8; }
   a.cafe { display:inline-block; margin-top:4px; padding:7px 14px; border-radius:8px; background:#03c75a; color:#fff; font-weight:700; text-decoration:none; }
+  a.go { display:block; margin-top:8px; padding:11px; border-radius:10px; background:var(--accent); color:#fff; font-weight:700; text-align:center; text-decoration:none; }
+  @media (prefers-color-scheme: dark) { a.go { background:#3f4a9e; } }
   a.kakao { display:inline-block; margin-top:4px; padding:7px 14px; border-radius:8px; background:#fee500; color:#191919; font-weight:700; text-decoration:none; }
   table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; font-size:15px; }
   td { padding:10px 12px; border-top:1px solid var(--line); vertical-align:top; }
@@ -111,10 +113,10 @@
   </div>
 
   <nav class="menu" aria-label="안내 바로가기">
-    <a href="ipju/?v=1202d"><b>입주안내문</b><span>입주일정 · 입주절차 · 납부계좌 · 입주증 · 열쇠 · A/S · FAQ</span></a>
-    <a href="hwakyak/?v=1202d"><b>확약서 제출 안내</b><span>확약서 다운로드 · 인감증명서(또는 본인서명사실확인서) · 메일·방문·빠른등기 제출 · 조합사무실 위치</span><span class="must">확약서 미제출 시 키불출이 안됩니다. 입주 전에 제출해 주시기 바랍니다.</span></a>
+    <a href="ipju/?v=1202e"><b>입주안내문</b><span>입주일정 · 입주절차 · 납부계좌 · 입주증 · 열쇠 · A/S · FAQ</span></a>
+    <a href="hwakyak/?v=1202e"><b>확약서 제출 안내</b><span>확약서 다운로드 · 인감증명서(또는 본인서명사실확인서) · 메일·방문·빠른등기 제출 · 조합사무실 위치</span><span class="must">확약서 미제출 시 키불출이 안됩니다. 입주 전에 제출해 주시기 바랍니다.</span></a>
     <a href="https://m2.dtspace.co.kr/st0010"><b>입주예약 · 하자접수</b><span>로그인하면 하자접수 화면이 나오고, 입주예약은 오른쪽 위 [입주예약] 버튼 · 크롬 브라우저 권장</span></a>
-    <a href="food/?v=1202d"><b>주변 맛집</b><span>우리 아파트에서 차로 가는 거리·시간 · 네이버 지도 바로가기</span></a>
+    <a href="food/?v=1202e"><b>주변 맛집</b><span>우리 아파트에서 차로 가는 거리·시간 · 네이버 지도 바로가기</span></a>
     <div class="card"><b>평면도 실측사이즈</b><span>네이버 블로그(외부 글) · 가구·가전 배치 참고용</span>
       <div class="types">
         <a href="https://blog.naver.com/sh-sunny/224302763203" target="_blank" rel="noopener">59타입</a>
@@ -135,7 +137,8 @@
       <span class="tag">양식</span><b>임시키 위임장</b>
       <p>계약자(집주인)가 직접 못 가시고 청소업체 등이 임시키를 받을 때 쓰는 위임장입니다. 위임장과 함께 <b>계약자 신분증 사본</b>도 필요합니다. 신분증 사본은 <b>주민등록번호 뒷자리를 가리고</b> 제출하셔도 됩니다.</p>
       <p>위임장과 신분증 사본은 <b>출력하지 않아도 됩니다.</b> 작성하신 위임장과 신분증 사본을 <b>사진으로 작업자에게 보내 주시면</b>, 작업자가 입주지원센터에 제출하고 임시키를 받을 수 있습니다.</p>
-      <p><a class="sms" href="forms/tempkey-proxy.pdf?v=1202d" download="임시키_위임장.pdf">PDF 내려받기</a> <a class="sms" href="forms/tempkey-proxy.png?v=1202d" target="_blank" rel="noopener">이미지로 보기</a></p>
+      <p><a class="go" href="forms/?v=1202e">휴대폰으로 작성·서명하기 ›</a></p>
+      <p><a class="sms" href="forms/tempkey-proxy.pdf?v=1202e" download="임시키_위임장.pdf">PDF 내려받기</a> <a class="sms" href="forms/tempkey-proxy.png?v=1202e" target="_blank" rel="noopener">이미지로 보기</a></p>
     </article>
     <article>
       <span class="tag">안내</span><b>중도금대출 상환영수증</b>
@@ -193,7 +196,7 @@
 
   // 안내 내용 찾기: 각 안내 페이지의 원문 문장을 그대로 찾아 보여준다(AI 아님).
   (function () {
-    var V = '1202d';
+    var V = '1202e';
     var PAGES = [['ipju/', '입주안내문'], ['hwakyak/', '확약서 제출 안내']];
     var SYN = { '계좌': ['계좌', '농협은행', '우리은행', '국민은행'], '계좌번호': ['계좌', '농협은행', '우리은행', '국민은행'], '키': ['열쇠', '키'], '열쇠': ['열쇠', '키'], 'as': ['a/s', '하자'], 'a/s': ['a/s', '하자'], '하자': ['하자', 'a/s'],
                 '이사': ['이사', '입주'], '대리': ['대리인', '위임'], '대리인': ['대리인', '위임'], '위임': ['위임', '대리인'],
